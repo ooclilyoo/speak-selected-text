@@ -29,19 +29,19 @@ async function loadVoices() {
     const voiceSelect = document.getElementById('voice-select');
     voiceSelect.innerHTML = '<option value="">使用預設語音</option>';
     
-    // 過濾英文語音引擎
-    const englishVoices = voices.filter(voice => 
-      voice.lang.startsWith('en') || voice.lang.startsWith('zh')
+    // 過濾支援的語音引擎
+    const supportedVoices = voices.filter(voice => 
+      voice.lang.startsWith('en') || voice.lang.startsWith('zh') || voice.lang.startsWith('ja')
     );
     
-    englishVoices.forEach(voice => {
+    supportedVoices.forEach(voice => {
       const option = document.createElement('option');
       option.value = voice.name;
       option.textContent = `${voice.name} (${voice.lang})`;
       voiceSelect.appendChild(option);
     });
     
-    console.log(`載入了 ${englishVoices.length} 個語音引擎`);
+    console.log(`載入了 ${supportedVoices.length} 個語音引擎`);
   } catch (error) {
     console.error('載入語音引擎失敗:', error);
   }
