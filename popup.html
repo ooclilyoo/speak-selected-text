@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speak Selected Text</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="popup-container">
+    <header class="popup-header">
+      <h1>🔊 文字朗讀</h1>
+      <p class="subtitle">選取文字後按 Alt+S 朗讀</p>
+    </header>
+    
+    <main class="popup-main">
+      <section class="settings-section">
+        <h3>語音設定</h3>
+        
+        <div class="setting-group">
+          <label for="voice-select">語音引擎：</label>
+          <select id="voice-select">
+            <option value="">使用預設語音</option>
+          </select>
+        </div>
+        
+        <div class="setting-group">
+          <label for="rate-slider">語速：</label>
+          <input type="range" id="rate-slider" min="0.5" max="2" step="0.1" value="1">
+          <span id="rate-value">1.0</span>
+        </div>
+        
+        <div class="setting-group">
+          <label for="pitch-slider">音調：</label>
+          <input type="range" id="pitch-slider" min="0.5" max="2" step="0.1" value="1">
+          <span id="pitch-value">1.0</span>
+        </div>
+        
+        <div class="setting-group">
+          <label for="volume-slider">音量：</label>
+          <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="1">
+          <span id="volume-value">1.0</span>
+        </div>
+        
+        <div class="setting-group">
+          <label for="language-select">語言：</label>
+          <select id="language-select">
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+            <option value="en-AU">English (AU)</option>
+            <option value="zh-TW">中文 (台灣)</option>
+            <option value="zh-CN">中文 (中國)</option>
+          </select>
+        </div>
+        
+        <div class="setting-group">
+          <label for="show-notification-toggle">顯示提示：</label>
+          <div class="toggle-container">
+            <input type="checkbox" id="show-notification-toggle" checked>
+            <label for="show-notification-toggle" class="toggle-label">
+              <span class="toggle-text">顯示 "按 Alt+S 朗讀" 提示</span>
+            </label>
+          </div>
+        </div>
+      </section>
+      
+      <section class="test-section">
+        <h3>測試功能</h3>
+        <div class="test-controls">
+          <input type="text" id="test-text" placeholder="輸入測試文字..." value="Hello, this is a test of the text-to-speech function.">
+          <button id="test-speak-btn">🔊 測試朗讀</button>
+        </div>
+      </section>
+      
+      <section class="info-section">
+        <h3>使用說明</h3>
+        <ul class="instructions">
+          <li>在網頁上選取任何英文文字</li>
+          <li>按下 <kbd>Alt+S</kbd> 快捷鍵</li>
+          <li>擴充功能會自動朗讀選取的文字</li>
+          <li>可以在上方調整語音設定</li>
+        </ul>
+      </section>
+    </main>
+    
+    <footer class="popup-footer">
+      <button id="save-settings-btn">💾 儲存設定</button>
+      <button id="reset-settings-btn">🔄 重設設定</button>
+    </footer>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
